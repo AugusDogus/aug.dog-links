@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { env } from "~/env";
-import { Click, type Breakdown } from "~/server/click";
-import { db } from "~/server/db";
-import { Link } from "~/server/link";
+import type { Breakdown } from "~/server/click";
+import { appContext } from "~/server/context";
+import { LinkOps } from "~/server/link-ops";
 
 const WINDOW_DAYS = 30;
 
@@ -13,11 +12,12 @@ export default async function LinkStatsPage({
   params: Promise<{ key: string }>;
 }) {
   const { key } = await params;
-  const link = await Link.findByKey(db, decodeURIComponent(key));
-  if (!link) notFound();
-
-  const stats = await Click.statsFor(db, link.id, { days: WINDOW_DAYS });
-  const host = new URL(env.BETTER_AUTH_URL).host;
+  const ctx = appContext();
+  const result = await LinkOps.stats(ctx, decodeURIComponent(key), { days: WINDOW_DAYS });
+  if (result.isErr()) notFound();
+  const stats = result.value;
+  const link = stats.link;
+  const host = new URL(ctx.shortOrigin).host;
   const peak = Math.max(1, ...stats.byDay.map((day) => day.clicks));
 
   return (

@@ -15,6 +15,19 @@ export const link = sqliteTable("link", {
     .notNull(),
 });
 
+/** Bearer tokens for the REST API and MCP server. Only a SHA-256 hash is stored. */
+export const apiKey = sqliteTable("api_key", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  /** First characters of the token, shown so keys can be told apart. */
+  prefix: text("prefix").notNull(),
+  hash: text("hash").notNull().unique(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .default(now)
+    .notNull(),
+  lastUsedAt: integer("last_used_at", { mode: "timestamp_ms" }),
+});
+
 /**
  * One row per non-bot redirect. Raw IPs are never stored; `identityHash`
  * (SHA-256 of IP + user agent) only distinguishes unique visitors.

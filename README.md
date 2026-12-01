@@ -12,6 +12,27 @@ Turso (libSQL) and Better Auth.
 - The short link's query string is forwarded to the destination
   (`aug.dog/x?utm_source=y`).
 
+## API and MCP
+
+Everything the dashboard does is also available to agents and scripts. All
+three call the same operations (`src/server/link-ops.ts`), so validation and
+errors match. Create API keys at `/dashboard/keys` and send them as
+`Authorization: Bearer <key>`.
+
+| Action      | REST (`/api/v1`)                  | MCP tool         |
+| ----------- | --------------------------------- | ---------------- |
+| List links  | `GET /links`                      | `list_links`     |
+| Create link | `POST /links` `{url, key?}`       | `create_link`    |
+| Get link    | `GET /links/{key}`                | `get_link`       |
+| Delete link | `DELETE /links/{key}`             | `delete_link`    |
+| Link stats  | `GET /links/{key}/stats?days=30`  | `get_link_stats` |
+
+- OpenAPI: `/api/v1/openapi.json`. Errors are
+  `{ "error": { "code", "message" } }` with codes `invalid_input` (400),
+  `unauthorized` (401), `not_found` (404) and `conflict` (409).
+- MCP (streamable HTTP): `/mcp`. For Claude Code:
+  `claude mcp add --transport http aug-dog https://aug.dog/mcp --header "Authorization: Bearer <key>"`
+
 ## Setup
 
 ```sh

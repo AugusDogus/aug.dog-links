@@ -38,6 +38,21 @@ async function insert(db: Db, key: string, url: string): Promise<Link | undefine
   return row;
 }
 
+function withCounts(db: Db) {
+  return db
+    .select({
+      id: link.id,
+      key: link.key,
+      url: link.url,
+      createdAt: link.createdAt,
+      clicks: count(click.id),
+    })
+    .from(link)
+    .leftJoin(click, eq(click.linkId, link.id))
+    .groupBy(link.id)
+    .$dynamic();
+}
+
 export const Link = {
   /** A blank key gets a random one. */
   async create(
@@ -71,18 +86,12 @@ export const Link = {
   },
 
   async listWithCounts(db: Db): Promise<LinkWithCount[]> {
-    return db
-      .select({
-        id: link.id,
-        key: link.key,
-        url: link.url,
-        createdAt: link.createdAt,
-        clicks: count(click.id),
-      })
-      .from(link)
-      .leftJoin(click, eq(click.linkId, link.id))
-      .groupBy(link.id)
-      .orderBy(desc(link.createdAt), desc(link.key));
+    return withCounts(db).orderBy(desc(link.createdAt), desc(link.key));
+  },
+
+  async findByKeyWithCount(db: Db, key: string): Promise<LinkWithCount | undefined> {
+    const [row] = await withCounts(db).where(eq(link.key, key));
+    return row;
   },
 
   /** Deletes clicks explicitly so it doesn't depend on SQLite's foreign_keys pragma. */

@@ -8,7 +8,7 @@ const MAX_LENGTH = 64;
 const VALID = /^[A-Za-z0-9_-]+$/;
 
 /** First path segments owned by the app itself; a link can't shadow them. */
-const RESERVED = new Set(["api", "dashboard", "login", "_next"]);
+const RESERVED = new Set(["api", "dashboard", "login", "mcp", "_next"]);
 
 /** No look-alike characters (0/O, 1/l/I) so keys are easy to read aloud. */
 const randomKey = customAlphabet(
