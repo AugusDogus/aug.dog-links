@@ -18,12 +18,13 @@ Turso (libSQL) and Better Auth.
 bun install
 cp .env.example .env    # fill in the values
 bun run db:migrate
+OWNER_GITHUB_ID=$(gh api user --jq .id) OWNER_NAME=you bun run owner:ensure
 bun run dev
 ```
 
 Sign-in uses a GitHub OAuth app whose callback URL is
-`<BETTER_AUTH_URL>/api/auth/callback/github`. Only emails in `ALLOWED_EMAILS`
-can sign in.
+`<BETTER_AUTH_URL>/api/auth/callback/github`. Sign-up is disabled: only the
+GitHub account linked by `owner:ensure` can sign in, matched by GitHub user id.
 
 ## Checks
 

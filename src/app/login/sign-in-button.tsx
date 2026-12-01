@@ -16,7 +16,8 @@ export function SignInButton() {
         await authClient.signIn.social({
           provider: "github",
           callbackURL: "/dashboard",
-          errorCallbackURL: "/login?error=1",
+          // Better Auth appends ?error=<code>, e.g. signup_disabled.
+          errorCallbackURL: "/login",
         });
       }}
       className="border-line hover:border-fg w-fit border px-3 py-2 disabled:opacity-50"

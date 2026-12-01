@@ -14,7 +14,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           aug.dog
         </Link>
         <div className="text-muted flex items-center gap-4">
-          <span className="hidden sm:inline">{session.user.email}</span>
+          <span className="hidden sm:inline">{session.user.name}</span>
           <SignOutButton />
         </div>
       </header>
