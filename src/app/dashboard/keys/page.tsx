@@ -18,7 +18,8 @@ export default async function KeysPage() {
         <h1 className="font-medium">API keys</h1>
         <p className="text-muted">
           Keys give agents and scripts full access to your links over the REST API and the MCP
-          server. Send them as <code>Authorization: Bearer &lt;key&gt;</code>.
+          server. Send them as <code>Authorization: Bearer &lt;key&gt;</code>. MCP clients that can
+          open a browser don&apos;t need one: they sign in with OAuth and you approve them.
         </p>
         <CreateKeyForm />
       </section>
@@ -52,7 +53,11 @@ export default async function KeysPage() {
         <h2 className="text-muted">Connect</h2>
         <Snippet title="MCP server (streamable HTTP)" code={`${origin}/mcp`} />
         <Snippet
-          title="Claude Code"
+          title="Claude Code (OAuth: signs in through your browser, no key)"
+          code={`claude mcp add --transport http aug-dog ${origin}/mcp`}
+        />
+        <Snippet
+          title="Claude Code (API key, for headless use)"
           code={`claude mcp add --transport http aug-dog ${origin}/mcp --header "Authorization: Bearer <key>"`}
         />
         <Snippet title="REST API (OpenAPI)" code={`${origin}/api/v1/openapi.json`} />
