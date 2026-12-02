@@ -1,5 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import type { Result } from "better-result";
 import { z } from "zod";
 
@@ -32,7 +31,10 @@ function toResult<T extends Record<string, unknown>>(
 
 const keyArg = z.string().describe('The short key, e.g. "gh" for aug.dog/gh.');
 
-export function registerLinkTools(server: McpServer, ctx: LinkOpsContext): void {
+/** A fresh MCP server with the link tools, one per request. */
+export function createLinkServer(ctx: LinkOpsContext): McpServer {
+  const server = new McpServer({ name: "aug.dog", version: "1.0.0" }, { instructions: MCP_INSTRUCTIONS });
+
   server.registerTool(
     "list_links",
     {
@@ -52,10 +54,10 @@ export function registerLinkTools(server: McpServer, ctx: LinkOpsContext): void 
       title: "Create link",
       description:
         "Shorten a URL. Omit key to get a random 7-character one. Keys may use letters, numbers, dashes and underscores.",
-      inputSchema: {
+      inputSchema: z.object({
         url: z.string().describe("Destination URL. A missing scheme gets https://."),
         key: z.string().optional().describe("Custom short key. Omit for a random one."),
-      },
+      }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
     },
     async ({ url, key }) =>
@@ -70,7 +72,7 @@ export function registerLinkTools(server: McpServer, ctx: LinkOpsContext): void 
     {
       title: "Get link",
       description: "Get one link by key: destination, short URL, creation time and total clicks.",
-      inputSchema: { key: keyArg },
+      inputSchema: z.object({ key: keyArg }),
       annotations: { readOnlyHint: true },
     },
     async ({ key }) =>
@@ -85,7 +87,7 @@ export function registerLinkTools(server: McpServer, ctx: LinkOpsContext): void 
     {
       title: "Delete link",
       description: "Delete a link and all of its click history. This can't be undone.",
-      inputSchema: { key: keyArg },
+      inputSchema: z.object({ key: keyArg }),
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
     },
     async ({ key }) => toResult(await LinkOps.remove(ctx, key), ({ deleted }) => `Deleted aug.dog/${deleted}.`),
@@ -98,16 +100,19 @@ export function registerLinkTools(server: McpServer, ctx: LinkOpsContext): void 
       description:
         "Click analytics for one link over the last N UTC days: total clicks, unique visitors, clicks per day, " +
         "and top referrers, countries, cities, devices, browsers and operating systems. Bots aren't counted.",
-      inputSchema: {
+      inputSchema: z.object({
         key: keyArg,
         days: z.number().int().min(1).max(365).optional().describe("Window in days, 1 to 365. Defaults to 30."),
-      },
+      }),
       annotations: { readOnlyHint: true },
     },
     async ({ key, days }) =>
       toResult(
         await LinkOps.stats(ctx, key, { days }),
-        (stats) => `${stats.link.shortUrl}: ${stats.total} clicks, ${stats.uniqueVisitors} unique visitors in the last ${stats.days} days.`,
+        (stats) =>
+          `${stats.link.shortUrl}: ${stats.total} clicks, ${stats.uniqueVisitors} unique visitors in the last ${stats.days} days.`,
       ),
   );
+
+  return server;
 }

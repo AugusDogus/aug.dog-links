@@ -12,7 +12,7 @@ export type LinkWithCount = Link & { clicks: number };
 export class LinkKeyTakenError extends TaggedError("LinkKeyTakenError")<{
   key: string;
   message: string;
-}>() {
+}> {
   constructor(args: { key: string }) {
     super({
       ...args,

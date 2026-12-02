@@ -27,7 +27,7 @@ export type LinkOpErrorCode = "invalid_input" | "not_found" | "conflict";
 export class LinkOpError extends TaggedError("LinkOpError")<{
   code: LinkOpErrorCode;
   message: string;
-}>() {}
+}> {}
 
 const DEFAULT_DAYS = 30;
 const MAX_DAYS = 365;

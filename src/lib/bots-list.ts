@@ -13,7 +13,7 @@ export const UA_BOTS = [
   "curl", // most curl libraries
   "wget", // most wget libraries
   "python", // most python libraries
-  "node", // most node libraries – e.g. node-fetch/1.0 (+https://github.com/bitinn/node-fetch)
+  "node", // most node libraries, e.g. node-fetch/1.0 (+https://github.com/bitinn/node-fetch)
   "ruby", // most ruby libraries
 
   "chatgpt", // ChatGPT

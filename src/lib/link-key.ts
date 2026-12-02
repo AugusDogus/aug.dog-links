@@ -8,7 +8,7 @@ const MAX_LENGTH = 64;
 const VALID = /^[A-Za-z0-9_-]+$/;
 
 /** First path segments owned by the app itself; a link can't shadow them. */
-const RESERVED = new Set(["api", "dashboard", "login", "mcp", "_next"]);
+const RESERVED = new Set(["api", "consent", "dashboard", "login", "mcp", "_next"]);
 
 /** No look-alike characters (0/O, 1/l/I) so keys are easy to read aloud. */
 const randomKey = customAlphabet(
@@ -26,7 +26,7 @@ export class InvalidLinkKeyError extends TaggedError("InvalidLinkKeyError")<{
   key: string;
   reason: InvalidLinkKeyReason;
   message: string;
-}>() {
+}> {
   constructor(args: { key: string; reason: InvalidLinkKeyReason }) {
     super({ ...args, message: messageFor(args.key, args.reason) });
   }

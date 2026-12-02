@@ -1,11 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { z } from "zod";
 
 import type { Db } from "./db/client";
-import { registerLinkTools } from "./mcp";
+import { createLinkServer } from "./mcp";
 import { createTestDb } from "./test-db";
 
 let db: Db;
@@ -14,8 +12,7 @@ let cleanup: () => void;
 
 beforeEach(async () => {
   ({ db, cleanup } = await createTestDb());
-  const server = new McpServer({ name: "aug.dog", version: "test" });
-  registerLinkTools(server, { db, shortOrigin: "https://aug.dog" });
+  const server = createLinkServer({ db, shortOrigin: "https://aug.dog" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await server.connect(serverTransport);
   client = new Client({ name: "test", version: "test" });

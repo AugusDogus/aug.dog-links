@@ -12,7 +12,7 @@ export class InvalidTargetUrlError extends TaggedError("InvalidTargetUrlError")<
   input: string;
   reason: InvalidTargetUrlReason;
   message: string;
-}>() {
+}> {
   constructor(args: { input: string; reason: InvalidTargetUrlReason }) {
     super({ ...args, message: messageFor(args.reason) });
   }

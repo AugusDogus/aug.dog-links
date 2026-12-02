@@ -30,8 +30,15 @@ errors match. Create API keys at `/dashboard/keys` and send them as
 - OpenAPI: `/api/v1/openapi.json`. Errors are
   `{ "error": { "code", "message" } }` with codes `invalid_input` (400),
   `unauthorized` (401), `not_found` (404) and `conflict` (409).
-- MCP (streamable HTTP): `/mcp`. For Claude Code:
-  `claude mcp add --transport http aug-dog https://aug.dog/mcp --header "Authorization: Bearer <key>"`
+- MCP (streamable HTTP): `/mcp`, authorized two ways:
+  - **OAuth** via [`@better-auth/mcp`](https://www.better-auth.com/docs/plugins/mcp).
+    Clients discover it from the 401 challenge
+    (`/.well-known/oauth-protected-resource/mcp`), register with a Client ID
+    Metadata Document (or dynamic registration as a fallback), send you
+    through GitHub sign-in, and ask for approval on `/consent`:
+    `claude mcp add --transport http aug-dog https://aug.dog/mcp`
+  - **API key** for headless agents:
+    `claude mcp add --transport http aug-dog https://aug.dog/mcp --header "Authorization: Bearer <key>"`
 
 ## Setup
 

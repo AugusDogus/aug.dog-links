@@ -36,7 +36,7 @@ describe("LinkKey.parse", () => {
   });
 
   test("rejects keys reserved for app routes, case-insensitively", () => {
-    for (const key of ["dashboard", "API", "login", "mcp"]) {
+    for (const key of ["dashboard", "API", "login", "mcp", "consent"]) {
       const result = LinkKey.parse(key);
       expect(result.isErr()).toBe(true);
       if (result.isErr()) expect(result.error.reason).toBe("reserved");
