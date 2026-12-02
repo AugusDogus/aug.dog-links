@@ -23,7 +23,7 @@ export function openApiDocument(origin: string) {
       title: "aug.dog",
       version: "1",
       description:
-        "Short links with click analytics. Authenticate with `Authorization: Bearer <api key>`; create keys at /dashboard/keys. The same operations are available over MCP at /mcp.",
+        "Short links with click analytics. Authenticate with `Authorization: Bearer <api key>`; create keys at /dashboard/apps. The same operations are available over MCP at /mcp.",
     },
     servers: [{ url: `${origin}/api/v1` }],
     security: [{ bearer: [] }],

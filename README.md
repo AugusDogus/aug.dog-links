@@ -16,7 +16,7 @@ Turso (libSQL) and Better Auth.
 
 Everything the dashboard does is also available to agents and scripts. All
 three call the same operations (`src/server/link-ops.ts`), so validation and
-errors match. Create API keys at `/dashboard/keys` and send them as
+errors match. Create API keys at `/dashboard/apps` and send them as
 `Authorization: Bearer <key>`.
 
 | Action      | REST (`/api/v1`)                  | MCP tool         |

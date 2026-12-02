@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { ApiKey } from "~/server/api-key";
+import { ConnectedApps } from "~/server/connected-apps";
 import { appContext } from "~/server/context";
 import { LinkOps } from "~/server/link-ops";
 import { requireOwner } from "~/server/session";
@@ -53,15 +54,23 @@ export async function createApiKeyAction(
 ): Promise<CreateKeyState> {
   await requireOwner();
   const name = field(formData, "name").trim();
-  if (!name) return { status: "error", message: "Give the key a name, e.g. the agent or tool that will use it." };
+  if (!name) return { status: "error", message: "Name the key." };
   const { token, key } = await ApiKey.create(appContext().db, { name });
-  revalidatePath("/dashboard/keys");
+  revalidatePath("/dashboard/apps");
   return { status: "created", name: key.name, token };
+}
+
+export async function disconnectAppAction(formData: FormData): Promise<void> {
+  const session = await requireOwner();
+  const id = field(formData, "id");
+  // Already gone (e.g. disconnected in another tab) needs no message.
+  if (id) await ConnectedApps.disconnect(appContext().db, session.user.id, id);
+  revalidatePath("/dashboard/apps");
 }
 
 export async function revokeApiKeyAction(formData: FormData): Promise<void> {
   await requireOwner();
   const id = field(formData, "id");
   if (id) await ApiKey.revoke(appContext().db, id);
-  revalidatePath("/dashboard/keys");
+  revalidatePath("/dashboard/apps");
 }

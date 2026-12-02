@@ -40,7 +40,7 @@ async function authorized(ctx: LinkOpsContext, req: Request): Promise<boolean> {
 }
 
 const UNAUTHORIZED_MESSAGE =
-  "Missing or invalid API key. Send Authorization: Bearer <key>; create keys at /dashboard/keys.";
+  "Missing or invalid API key. Send Authorization: Bearer <key>; create keys at /dashboard/apps.";
 
 /** Wraps a handler with API key auth. */
 function withAuth<A extends unknown[]>(

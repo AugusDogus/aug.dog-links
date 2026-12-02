@@ -14,8 +14,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           <Link href="/dashboard" className="font-medium">
             aug.dog
           </Link>
-          <Link href="/dashboard/keys" className="text-muted hover:text-fg">
-            api keys
+          <Link href="/dashboard/apps" className="text-muted hover:text-fg">
+            apps
           </Link>
         </nav>
         <div className="text-muted flex items-center gap-4">
